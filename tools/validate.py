@@ -173,6 +173,12 @@ def rule_meta_categories_consistent(data):
 def rule_meta_columns_consistent(data):
     errors = []
 
+    # Load schema to know column types
+    schema_path = os.path.join(os.path.dirname(__file__), "schema.json")
+    with open(schema_path, "r") as f:
+        schema = json.load(f)
+    column_meta = schema.get("$defs", {}).get("columnMeta", {})
+
     meta_columns = data.get("meta", {}).get("columns", {})
     columns_by_category = data.get("columns", {})
 
@@ -188,6 +194,26 @@ def rule_meta_columns_consistent(data):
             errors.append(
                 f"Meta error: meta.columns['{key}'].key = '{meta.get('key')}', expected '{key}'"
             )
+
+        # Validate sorting/cellType consistency with schema type
+        col_schema = column_meta.get(key, {})
+        col_type = col_schema.get("type")
+        is_array = col_type == ["array", "null"] or col_type == "array"
+
+        sorting = meta.get("sorting")
+
+        if is_array:
+            # Array columns must not use scalar sorting modes
+            if sorting in ("string", "number", "boolean", "date"):
+                errors.append(
+                    f"Meta error: column '{key}' is array type but uses scalar sorting '{sorting}'"
+                )
+        else:
+            # Scalar columns must not use arrayLength sorting
+            if sorting == "arrayLength":
+                errors.append(
+                    f"Meta error: column '{key}' is scalar type but uses arrayLength sorting"
+                )
 
     return errors
 
