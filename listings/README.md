@@ -1,12 +1,13 @@
 # Listings
 
-This directory contains concrete listing instances (e.g. this folder answers the question "On which networks offers mentioned in `references` folder are available?")
+This directory contains listing instances in the `provider -> offer -> listing` model.
 
-- `specific-networks/`: for the offers that are available on the specific networks only.
-- `all-networks/`: for offers available on all networks. Note: all networks - means being fully chain-agnostic, and only applies for the offers that may exist virtually on any network, not only the ones that already exist in `specific-networks/`
+- `specific-networks/`: documented network/chain deployments of network-limited offers.
+- `all-networks/`: genuinely chain-agnostic offers and general Enterprise custom-service proposals shown globally under the [global listing policy](all-networks/README.md).
 
-Listings are the final node in the model:
-`provider -> offer -> listing`.
+Global Enterprise placement means that users can discuss an individual proposal with the provider. It does not confirm a working endpoint, archive depth or identical technical capabilities on every network. Network-limited non-Enterprise offers require first-party evidence for each listed network/chain pair.
+
+Canonical offers stay in `references/offers/<category>.csv`; listings reference them through `!offer:<slug>`. See the [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237).
 
 ## Adding a new network
 

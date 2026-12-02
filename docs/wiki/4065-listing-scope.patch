@@ -1,0 +1,96 @@
+diff --git a/APIs.md b/APIs.md
+index 8e7eddc..05a1ab5 100644
+--- a/APIs.md
++++ b/APIs.md
+@@ -9,7 +9,20 @@ Lists managed API endpoints per provider and plan/node type.
+ `listings/all-networks/apis.csv` - use for entries that should propagate to all network JSON outputs.
+
+ ## When to add
+-* Provider exposes a stable API for this chain.
++
++- For network-limited non-Enterprise plans, verify that the provider exposes a stable API on each listed network/chain pair using first-party documentation. EVM compatibility or a generic sales page is insufficient evidence.
++- Genuinely chain-agnostic API products may use `listings/all-networks/apis.csv`.
++- General Enterprise custom-service proposals may also be global under the [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237). Verify the Enterprise offering itself; explicit documentation of every network is not required for global placement.
++
++## Global Enterprise proposals
++
++A general Enterprise proposal represents an individual service to discuss with the provider. Its appearance on a network page does not certify a native RPC endpoint, archive depth, every inherited method, or identical technical capabilities on that network. Verify specific technical claims independently; do not relabel an EVM API as a native API for another network merely because the offer is global.
++
++Use one global listing per general Enterprise product/plan. Canonical offers remain in `references/offers/apis.csv`; listings reference them with `!offer:<slug>`. Preserve distinct products and differing prices, limits, security terms or SLAs when considering consolidation. Review any network-specific overrides removed with redundant listing copies.
++
++A network-specific row overrides canonical fields, not a global row: the current converter rejects the same offer/chain combination in both scopes. Do not bypass this guard to retain duplicate general proposals.
++
++Validation must preserve the Enterprise exception. The original blanket ban on global `RPC` + `EVM JSON-RPC` offers and a hardcoded non-EVM blacklist were not accepted. The issue's closure records a policy decision; data migrations, validation and UI implementation require separate review. See the [global listing policy](https://github.com/Chain-Love/chain-love/blob/main/listings/all-networks/README.md).
+
+ ## Example
+ ```csv
+diff --git a/Common-Columns.md b/Common-Columns.md
+index 19af6a0..d240e6c 100644
+--- a/Common-Columns.md
++++ b/Common-Columns.md
+@@ -133,6 +133,8 @@ Plan/tier category according to Chain.Love's classification.
+
+ **Tips**:
+ * Pick from example plans; if none match, choose closest or submit [DBIP (Database Improvement Proposal) issue](https://github.com/Chain-Love/chain-love/issues) to propose adding new option.
++* `planType` is the pricing classification, while `planName` is the provider-defined name. A verified Business, Private or Semita plan can have `planType=Enterprise`; do not determine the classification from a slug alone.
++* General Enterprise custom-service proposals may be global under the [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237). Global placement does not require documentation of every network and does not establish identical technical capabilities across them. Network-limited non-Enterprise offers require documented network/chain pairs; see [Style Guide](Style-Guide#global-and-network-specific-placement).
+
+ ## `planName`
+
+diff --git a/References-Syntax.md b/References-Syntax.md
+index cf5b8f0..cab98fb 100644
+--- a/References-Syntax.md
++++ b/References-Syntax.md
+@@ -32,6 +32,12 @@ Offer references reduce duplication and keep data consistent:
+ - per-network overrides stay in `listings/specific-networks`.
+ - all-network records live in `listings/all-networks` and are propagated to every network output.
+
++## Listing scope
++
++Genuinely chain-agnostic offers and general Enterprise custom-service proposals may use `listings/all-networks/` under the [accepted placement policy](Style-Guide#global-and-network-specific-placement). Network-limited non-Enterprise offers use documented specific-network listings. Global Enterprise placement does not certify native support or identical technical capabilities for every expanded network/chain.
++
++A specific-network row overrides the canonical offer it references, not an all-networks listing. The current converter rejects the same offer reference and chain in both scopes. Use one global listing per general proposal; review removed overrides when consolidating its network-specific copies.
++
+ ## Merge behavior
+
+ During CSV -> JSON conversion:
+diff --git a/Style-Guide.md b/Style-Guide.md
+index d8b0986..8163833 100644
+--- a/Style-Guide.md
++++ b/Style-Guide.md
+@@ -8,10 +8,25 @@ Folder structure:
+ - `references/providers/providers.csv`: provider identities. Answers the question "what companies provide services in Web3?"
+ - `references/offers/<category>.csv`: reusable offer templates. Answers the question "What services are being provided by those mentioned in providers?"
+ - `listings/specific-networks/<network>/<category>.csv`: network-specific listings. Answers the question "On which networks may I get these services?"
+-- `listings/all-networks/<category>.csv`: listings propagated to every network output. Does not answer a particular question, but helps to make database a bit more redundant - if offer is completely network-agnostic, it should be put here.
++- `listings/all-networks/<category>.csv`: listings propagated to every network output. Use for genuinely chain-agnostic offers and general Enterprise custom-service proposals under the placement policy below.
+
+ `<category>` is one of many categories in Chain.Love database. Check [Chain.Love website](https://chain.love) to learn about data we provide and read about [categories definitions](https://github.com/Chain-Love/chain-love/wiki/Categories-definitions). New categories may be added via [a DBIP issue](https://github.com/Chain-Love/chain-love/issues/new?template=db_improvement_proposal.yml).
+
++## Global and network-specific placement
++
++The [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237) define these rules:
++
++- Genuinely chain-agnostic offers may remain global.
++- General Enterprise custom-service proposals may also be global. Verify the offering itself; explicit documentation of every network is not required for global placement.
++- Network-limited non-Enterprise offers need first-party documentation for each specific network/chain pair. Do not infer deployment support from EVM compatibility, an existing listing or a generic sales page.
++- Canonical offers remain in `references/offers/`; listings reference them through `!offer:<slug>` and override verified network-specific properties where needed.
++
++Global Enterprise placement does not establish a native endpoint, archive coverage, a method allowlist or identical capabilities on every network. Verify technical claims and links independently. Use one global listing per general proposal and review any overrides removed with its network-specific copies. Preserve distinct products and differing commercial terms.
++
++The original blanket rejection of global `RPC` + `EVM JSON-RPC` offers and its proposed blanket validation guard were not accepted; neither was a hardcoded non-EVM blacklist. Validation must respect the Enterprise exception. Closing #4065 recorded the amended policy decision, not completion of all implementation work.
++
++See the [repository global listing policy](https://github.com/Chain-Love/chain-love/blob/main/listings/all-networks/README.md) for consolidation and converter behavior.
++
+ ## General rules
+
+ - **Only actively maintained providers and offers are accepted.**
+@@ -27,7 +42,7 @@ Folder structure:
+ - Avoid adding tools that are in deprecated, archived state or have not been updated for over a year.
+ - Keep each CSV A-Z sorted by `slug`.
+ - For adding new columns or new categories, open [a DBIP issue](https://github.com/Chain-Love/chain-love/issues/new?template=db_improvement_proposal.yml) first.
+-- Verify links and whether provider is supported on specific networks before submitting.
++- Verify every added link and the evidence required by the placement policy above: documented network/chain pairs for network-limited non-Enterprise offers, and evidence of the offering for general global Enterprise proposals. The Enterprise placement exception does not waive verification of technical claims.
+ - For most columns, Markdown is supported when you need emphasis or inline links in free-text fields (follow each category page for which columns apply).
+
+ ## Link formatting
