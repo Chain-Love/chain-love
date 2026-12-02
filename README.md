@@ -7,7 +7,39 @@ This guide explains how to **add new categories and columns for the Chain.Love p
 - `meta/columns.json` – column metadata.
 
 Data files are not documented in detail in this guide. Their structure and contribution flow are described in the `main` branch README: [README.md](https://github.com/Chain-Love/chain-love/blob/main/README.md).  
-However, schema/meta changes in this branch must be mirrored in data tables on `main` (for example when adding/removing categories or columns).
+However, contributor-editable schema/meta changes in this branch must be mirrored in data tables on `main` (for example when adding/removing categories or columns).
+
+### Generated listing scope (schema 2.1.0)
+
+Every exported category row has `listingScope`, generated from its listing source:
+
+- `specific-network`: `listings/specific-networks/<network>/<category>.csv`.
+- `all-networks`: `listings/all-networks/<category>.csv`, including every chain-expanded copy.
+
+This is read-only export metadata. Do not add it to CSV headers or canonical offers,
+`meta/columns.json`, or the display-column order. The converter computes it from the
+source directory and ignores any manually supplied value. It describes source scope,
+not a verification status, and does not filter or change offer availability.
+
+JSON and NDJSON retain the field. The schema-driven SQLite exporter creates a
+non-null text column for it in both the global and per-network databases. Canonical
+offer validation does not require generated listing fields.
+
+This field supports toolbox grouping of providers with network-specific listings
+before global-only provider groups. It does not change source data or provider grouping.
+Consumers should load schema
+2.1.0 exports before enabling behavior that requires `listingScope`.
+
+The existing same-offer/chain conflict guard remains in effect: a specific-network
+listing does not replace or merge with an all-networks listing. Blank specific cells
+inherit the canonical offer. Exporting source scope does not change those rules.
+Network-fetched agents are also tagged `specific-network` before schema validation.
+
+Run the offline regression checks with the dependencies from `tools/requirements.txt`:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools -p 'test_*.py' -v
+```
 
 ---
 
@@ -21,7 +53,7 @@ However, schema/meta changes in this branch must be mirrored in data tables on `
     - In each category schema, `properties` defines each column:
       - expected data type (`string`, `boolean`, `array`, nullable unions like `["string", "null"]`), whether `null` is allowed for that column can be left empty;
       - optional `examples` for selected columns (for example `planType`, `historicalData`, `technology`, `apiType`). `examples` are guidance values for contributor UI: users can choose suggested values or enter their own values.
-      - `required` defines which column keys must exist in every generated data table for the specific category. For CSV tables, this means the CSV header (row 1) for that category must include all required columns. Cell values can be empty/`null` if the column type in `properties` allows it.  
+      - `required` defines which column keys must exist in every generated data table for the specific category. For contributor-editable fields, the CSV header (row 1) must include the required columns. Generated `listingScope` is supplied by the converter, not by CSV headers. Cell values can be empty/`null` if the column type in `properties` allows it.
   - Defines:
     - `$defs.columns`: schema for the top-level `columns` property in the generated JSON. `columns` is an object where:
       - each key is a category key (for example `wallets`, `apis`);
@@ -123,7 +155,7 @@ However, schema/meta changes in this branch must be mirrored in data tables on `
 
    Add a $defs.newCategoryKey object (same key as step 1).
    Under $defs.<category>, list every column for this category in properties, and use it to define the type of each column (including nullable types where needed).
-   List in required every column key that must be present on every row for this category.
+   List in required every column key that must be present on every row for this category. Include the generated `listingScope` property and requirement shown below; do not mirror it into CSV headers or UI metadata.
    For more detail (including CSV notes and examples), see section 1.
 
    ```json
@@ -131,6 +163,11 @@ However, schema/meta changes in this branch must be mirrored in data tables on `
      "type": "object",
      "additionalProperties": false,
      "properties": {
+       "listingScope": {
+         "type": "string",
+         "enum": ["specific-network", "all-networks"],
+         "readOnly": true
+       },
        "slug": { "type": "string" },
        "provider": { "type": "string" },
        "planType": { "type": "string" },
@@ -138,6 +175,7 @@ However, schema/meta changes in this branch must be mirrored in data tables on `
        "customColumn": { "type": ["string", "null"] }
      },
      "required": [
+       "listingScope",
        "slug",
        "provider",
        "planType",
@@ -318,7 +356,9 @@ Contribution layout and workflows are described in the [main branch README](http
 
 **Goal:** Add a column to one category’s row schema, ensure UI metadata exists (new keys only), and update **all** category CSV tables on `main` so generated data and column order stay valid.
 
-**Rule:** Every column that appears in `$defs.<category>.properties` must either **reuse** an existing `columnMeta` entry in `meta/columns.json` (same column key) or **add** a new one. See **section 1** (`$defs.<category>`, `$defs.columnMeta`, `meta/columns.json`).
+This section covers contributor-editable CSV columns. Generated export metadata such as `listingScope` follows [Generated listing scope](#generated-listing-scope-schema-210) and is excluded from CSV headers and UI column metadata.
+
+**Rule:** Every contributor-editable column that appears in `$defs.<category>.properties` must either **reuse** an existing `columnMeta` entry in `meta/columns.json` (same column key) or **add** a new one. See **section 1** (`$defs.<category>`, `$defs.columnMeta`, `meta/columns.json`).
 
 There are two scenarios:
 

@@ -286,9 +286,10 @@ def make_providers_schema(network_schema) -> dict:
     for definition in providers_schema['$defs'].keys():
         if definition == "columns":
             continue
-        if "chain" in providers_schema['$defs'][definition]['required']:
-            index = providers_schema['$defs'][definition]['required'].index("chain")
-            del providers_schema['$defs'][definition]['required'][index]
+        required = providers_schema['$defs'][definition].get('required', [])
+        for field in ("chain", "listingScope"):
+            if field in required:
+                required.remove(field)
     return providers_schema
 
 def main():
