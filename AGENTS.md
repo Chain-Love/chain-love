@@ -26,7 +26,7 @@ Repository paths:
 - `listings/specific-networks/<network>/<chain>.png`: chain logo for that network (see below).
 - `listings/all-networks`: listing instances merged into every chain output.
 
-For placement decisions, follow the [global listing policy](listings/all-networks/README.md), based on the [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237). Genuinely chain-agnostic offers and general Enterprise custom-service proposals may be global. Global Enterprise placement does not require documentation of every network and does not verify native endpoints, archive depth or identical capabilities on every network. Network-limited non-Enterprise offers require first-party evidence for each network/chain pair.
+The Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement) is authoritative for listing scope, evidence requirements and the general Enterprise exception.
 
 ## CSV schema expectations
 
@@ -80,9 +80,7 @@ Go through the [Before you submit](CONTRIBUTING.md#before-you-submit) checklist 
 - Each edited CSV is still A-Z sorted by `slug`, and booleans are uppercase `TRUE`/`FALSE`.
 - `actionButtons` is a valid JSON list with at most 2 Markdown links; for SDKs, at least one button leads to an official download source such as GitHub or the npm registry.
 - For a new provider, `logoPath` names a PNG file that exists in `references/providers/images/` (not SVG or another format).
-- A completely network-agnostic offer keeps its canonical row in `references/offers/` and places its listing in `listings/all-networks/`.
-- A general Enterprise proposal also keeps its canonical offer in `references/offers/` and uses one global listing per product/plan. Do not duplicate that proposal in network-specific CSVs. Preserve distinct products and differing commercial terms; review any overrides removed by consolidation. A listing overrides its canonical offer, not a global listing: the converter rejects the same offer/chain in both scopes.
-- Apply the Enterprise exception when reviewing API placement or validation changes. The blanket global `RPC` + `EVM JSON-RPC` ban and hardcoded non-EVM blacklist proposed in #4065 were not accepted. The issue's closure records a policy decision, not completion of all data, validation and UI work.
+- Keep canonical offers in `references/offers/`. Follow the Wiki [placement and consolidation rules](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement): general Enterprise proposals may be global, while network-limited non-Enterprise listings need documented network/chain pairs. Global placement does not certify network-specific capabilities.
 - For data contributions, confirm that the CSV changes affect the final hydrated output; remove redundant overrides (a listing cell equal to the canonical value it overrides changes nothing).
 - The PR title and description do not claim more than the diff does (no `Closes #N`, `Fixes #N` or `Resolves #N` for an issue the PR does not fully implement).
 

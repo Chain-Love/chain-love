@@ -45,15 +45,7 @@ Before editing data, read the Style Guide:
 
 ## Choosing listing scope
 
-Follow the [global listing policy](listings/all-networks/README.md), which documents the [accepted amendments to DBIP #4065](https://github.com/Chain-Love/chain-love/issues/4065#issuecomment-7284360237):
-
-- Genuinely chain-agnostic offers may be listed in `listings/all-networks/`.
-- General Enterprise custom-service proposals may also be global. Verify the Enterprise offering itself; documentation of every network is not required for that placement. Their appearance on a network page does not certify native API support or identical technical capabilities there.
-- Network-limited non-Enterprise offers belong in specific-network listings for first-party documented network/chain pairs. Do not infer coverage from EVM compatibility or a generic sales page.
-
-Keep canonical offers in `references/offers/` and reference them with `!offer:<slug>`. Use one global listing per general Enterprise product/plan, removing network copies of the same proposal after reviewing their overrides. Keep distinct products and differing commercial terms separate. A network-specific row overrides canonical fields; it does not override a global row with the same offer/chain, which the converter rejects.
-
-The accepted policy preserves the Enterprise exception when designing validation. It does not approve the original blanket global EVM RPC ban or a hardcoded non-EVM blacklist. Closing #4065 recorded the amended decision; migrations, validation and UI changes are separate implementation work.
+The Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement) defines the rules and evidence requirements. Genuinely chain-agnostic offers and general Enterprise proposals may be global; network-limited non-Enterprise offers need documented network/chain pairs. Global Enterprise placement does not certify network-specific technical capabilities. Follow the same Wiki section when consolidating listings or reviewing applicability checks.
 
 ## Link formatting convention
 
@@ -98,8 +90,8 @@ These checks catch common, avoidable reasons for change requests in review. The 
 4. **`actionButtons`: max 2 buttons.** `Public` endpoints get a `Send Requests` button with a direct link; `Enterprise` plans get a `Contact Sales` button with a contact form link ([Common Columns](https://github.com/Chain-Love/chain-love/wiki/Common-Columns#actionbuttons)). In SDKs, at least one button must lead to an official download source such as GitHub or the npm registry ([SDKs](https://github.com/Chain-Love/chain-love/wiki/SDKs#actionbuttons)).
 5. **Resolve merge conflicts.** If GitHub reports a conflict with `main`, before or after you open the PR, resolve it, for example by rebasing your branch on `main`.
 6. **Override only what is specific to that network.** A non-blank listing cell replaces the canonical value instead of merging with it, so an `actionButtons` override must contain the full final set of buttons ([Merge behavior](https://github.com/Chain-Love/chain-love/wiki/References-Syntax#merge-behavior)).
-7. **Open every link you add and verify the evidence required by the listing scope.** Network-limited non-Enterprise offers need provider documentation for each network/chain pair. General Enterprise proposals need evidence of the offering, with the global-placement exception described in [Choosing listing scope](#choosing-listing-scope); that exception does not waive verification of technical claims or links.
-8. **Choose the category from [Categories definitions](https://github.com/Chain-Love/chain-love/wiki/Categories-definitions#classification-sequence).** If you are unsure, ask in [Discussions Q&A](https://github.com/Chain-Love/chain-love/discussions/categories/q-a) first: a PR "may be closed simply because the category was poorly chosen". Genuinely chain-agnostic offers and general Enterprise proposals use `listings/all-networks/` under the [global listing policy](listings/all-networks/README.md); their canonical offers remain in `references/offers/`.
+7. **Open every link you add and verify applicability and technical claims** according to the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement), including its general Enterprise exception.
+8. **Choose the category from [Categories definitions](https://github.com/Chain-Love/chain-love/wiki/Categories-definitions#classification-sequence).** If you are unsure, ask in [Discussions Q&A](https://github.com/Chain-Love/chain-love/discussions/categories/q-a) first: a PR "may be closed simply because the category was poorly chosen". Choose listing scope using the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement); canonical offers remain in `references/offers/`.
 9. **For data contributions, confirm that the CSV changes affect the final hydrated output.** Redundant overrides should be removed. A PR that makes no change to the final hydrated data (for example, a listing override equal to the inherited canonical value) should be closed without merging.
 10. **Keep the title and description in line with the diff.** Do not use a closing keyword (`Closes #N`, `Fixes #N`, `Resolves #N`) unless the PR implements all of that issue.
 

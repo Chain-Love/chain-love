@@ -4,7 +4,7 @@ Each subdirectory is one blockchain network (for example `ethereum/`).
 
 Category CSV files in those folders are the entries shown for that network only.
 
-For network-limited non-Enterprise offers, verify each listed network/chain pair in first-party provider documentation. General Enterprise custom-service proposals use one global listing per product/plan under the [global listing policy](../all-networks/README.md). Their global appearance is not proof of an existing native endpoint or identical technical capabilities on every network.
+Verify network-specific applicability using the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement), which also defines when a general Enterprise proposal belongs in `all-networks/`.
 
 ## Adding a new network
 
@@ -54,4 +54,4 @@ When a reference is used:
 1. Data is loaded from the matching slug in `references/offers/<category>.csv`.
 2. Values in this network row override referenced values (for example `chain`, links, or notes).
 
-Only override fields with verified network-specific differences. A network-specific row overrides its canonical offer; it does not override an all-networks row. The converter rejects the same offer and chain listed in both scopes.
+Only override fields with verified network-specific differences. See the Wiki [merge behavior](https://github.com/Chain-Love/chain-love/wiki/References-Syntax#merge-behavior) for inheritance and cross-scope conflicts.
