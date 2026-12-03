@@ -5,7 +5,8 @@ This directory contains listing instances in the `provider -> offer -> listing` 
 - `specific-networks/`: documented network/chain deployments of network-limited offers.
 - `all-networks/`: genuinely chain-agnostic offers and general Enterprise custom-service proposals shown globally under the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement).
 
-Canonical offers stay in `references/offers/<category>.csv`; listings reference them through `!offer:<slug>`. The Wiki defines applicability, evidence requirements and consolidation criteria.
+Listings are the final node in the model:
+`provider -> offer -> listing`.
 
 ## Adding a new network
 
