@@ -307,6 +307,17 @@
     "cellType": null,
     "group": "capabilities"
   },
+  "contractVerificationModes": {
+    "key": "contractVerificationModes",
+    "label": "Contract Verification Modes",
+    "icon": "lucide:ShieldCheck",
+    "description": "How source verification reaches this explorer: direct-submission when it runs its own verification form or API, external-result-display when it only displays results produced by external verified-build tooling.",
+    "filter": "searchableMultiSelect",
+    "sorting": "arrayLength",
+    "pinning": null,
+    "cellType": "arrayPopover",
+    "group": "capabilities"
+  },
   "fullHistory": {
     "key": "fullHistory",
     "label": "Full History",

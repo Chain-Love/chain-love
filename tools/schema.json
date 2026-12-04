@@ -166,6 +166,11 @@
           "items": { "type": "string" }
         },
         "smartContractsVerifications": { "type": "boolean" },
+        "contractVerificationModes": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "enum": ["direct-submission", "external-result-display"] },
+          "uniqueItems": true
+        },
         "fullHistory": { "type": "boolean" },
         "pricing": { "type": ["string", "null"] },
         "actionButtons": {
