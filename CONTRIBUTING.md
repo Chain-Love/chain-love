@@ -43,6 +43,10 @@ Before editing data, read the Style Guide:
 - Values in the listing row override hydrated values where provided.
 - Rows from `listings/all-networks` are appended to every network output.
 
+## Choosing listing scope
+
+The Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement) defines the rules and evidence requirements. Genuinely chain-agnostic offers and general Enterprise proposals may be global; network-limited non-Enterprise offers need documented network/chain pairs. Global Enterprise placement does not certify network-specific technical capabilities. Follow the same Wiki section when consolidating listings or reviewing applicability checks.
+
 ## Link formatting convention
 
 - In `references/offers/*.csv` (for example `actionButtons`), keep Markdown link style (for example `[Website](https://example.com)`).
@@ -86,8 +90,8 @@ These checks catch common, avoidable reasons for change requests in review. The 
 4. **`actionButtons`: max 2 buttons.** `Public` endpoints get a `Send Requests` button with a direct link; `Enterprise` plans get a `Contact Sales` button with a contact form link ([Common Columns](https://github.com/Chain-Love/chain-love/wiki/Common-Columns#actionbuttons)). In SDKs, at least one button must lead to an official download source such as GitHub or the npm registry ([SDKs](https://github.com/Chain-Love/chain-love/wiki/SDKs#actionbuttons)).
 5. **Resolve merge conflicts.** If GitHub reports a conflict with `main`, before or after you open the PR, resolve it, for example by rebasing your branch on `main`.
 6. **Override only what is specific to that network.** A non-blank listing cell replaces the canonical value instead of merging with it, so an `actionButtons` override must contain the full final set of buttons ([Merge behavior](https://github.com/Chain-Love/chain-love/wiki/References-Syntax#merge-behavior)).
-7. **Open every link you add and confirm that the provider supports that network** before submitting ([General rules](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#general-rules)).
-8. **Choose the category from [Categories definitions](https://github.com/Chain-Love/chain-love/wiki/Categories-definitions#classification-sequence).** If you are unsure, ask in [Discussions Q&A](https://github.com/Chain-Love/chain-love/discussions/categories/q-a) first: a PR "may be closed simply because the category was poorly chosen". A completely network-agnostic offer should have its listing in `listings/all-networks/`; its canonical offer remains in `references/offers/` ([Database structure](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#database-structure)).
+7. **Open every link you add and verify applicability and technical claims** according to the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement), including its general Enterprise exception.
+8. **Choose the category from [Categories definitions](https://github.com/Chain-Love/chain-love/wiki/Categories-definitions#classification-sequence).** If you are unsure, ask in [Discussions Q&A](https://github.com/Chain-Love/chain-love/discussions/categories/q-a) first: a PR "may be closed simply because the category was poorly chosen". Choose listing scope using the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement); canonical offers remain in `references/offers/`.
 9. **For data contributions, confirm that the CSV changes affect the final hydrated output.** Redundant overrides should be removed. A PR that makes no change to the final hydrated data (for example, a listing override equal to the inherited canonical value) should be closed without merging.
 10. **Keep the title and description in line with the diff.** Do not use a closing keyword (`Closes #N`, `Fixes #N`, `Resolves #N`) unless the PR implements all of that issue.
 
