@@ -4,6 +4,8 @@ Each subdirectory is one blockchain network (for example `ethereum/`).
 
 Category CSV files in those folders are the entries shown for that network only.
 
+Verify network-specific applicability using the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement), which also defines when a general Enterprise proposal belongs in `all-networks/`.
+
 ## Adding a new network
 
 When creating a new `<network>/` folder, you must also add chain logo image files
@@ -40,10 +42,7 @@ for the full logo spec and visual examples of acceptable vs. unacceptable assets
 
 ## How references work
 
-A row can either:
-
-- be fully written in this file, or
-- reference a canonical offer from `references/offers/<category>.csv`.
+For new listings, reference a canonical offer from `references/offers/<category>.csv`, including when the offer exists on only one network. Legacy fully written listing rows may still exist.
 
 Reference format:
 
@@ -55,5 +54,4 @@ When a reference is used:
 1. Data is loaded from the matching slug in `references/offers/<category>.csv`.
 2. Values in this network row override referenced values (for example `chain`, links, or notes).
 
-Use a reference when the offer is mostly the same across networks.  
-Write full row values when particular offer is only available for a selected network.
+Only override fields with verified network-specific differences. See the Wiki [merge behavior](https://github.com/Chain-Love/chain-love/wiki/References-Syntax#merge-behavior) for inheritance and cross-scope conflicts.
