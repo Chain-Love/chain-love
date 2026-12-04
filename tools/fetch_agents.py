@@ -55,7 +55,11 @@ def main() -> None:
 
         network_json: Any = load_json(network_json_path)
         agents: Any = fetch_agents(network_name)
-        network_json["agents"] = agents
+        # Agents fetched for an explicit network have the same source scope as
+        # CSV listings in that network, regardless of any upstream value.
+        network_json["agents"] = [
+            {**agent, "listingScope": "specific-network"} for agent in agents
+        ]
         if not check_schema_validation(validator, network_json):
             raise ValueError(f"Schema validation failed for network: {network_name}")
         save_json(network_json_path, network_json)

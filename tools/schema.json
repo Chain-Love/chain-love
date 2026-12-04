@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chain.love/schemas/infrastructure/2.0.0",
+  "$id": "https://chain.love/schemas/infrastructure/2.1.0",
   "title": "Toolbox Network Data",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
       "type": "string",
-      "const": "2.0.0",
+      "const": "2.1.0",
       "description": "Schema version of this document"
     },
     "apis": { "type": "array", "items": { "$ref": "#/$defs/apis" } },
@@ -33,6 +33,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -98,6 +104,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "planType",
@@ -129,6 +136,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -162,6 +175,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "chain",
@@ -184,6 +198,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -221,6 +241,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "chain",
@@ -244,6 +265,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -290,6 +317,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "chain",
@@ -320,6 +348,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -346,6 +380,7 @@
         }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "toolType",
@@ -363,6 +398,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -389,6 +430,7 @@
         }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "toolType",
@@ -405,6 +447,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -427,6 +475,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "chain",
@@ -447,6 +496,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -490,6 +545,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "chain",
@@ -509,6 +565,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -545,6 +607,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "openSource",
@@ -573,6 +636,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -610,6 +679,7 @@
         "starred": { "type": "boolean" }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "actionButtons",
@@ -638,6 +708,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -674,6 +750,7 @@
         "license": { "type": ["string", "null"] }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "actionButtons",
@@ -697,6 +774,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -719,6 +802,7 @@
         "tag": { "type": ["array", "null"], "items": { "type": "string" } }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "actionButtons",
@@ -736,6 +820,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -767,6 +857,7 @@
         "executionEnvironment": { "type": ["string", "null"] }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "actionButtons",
@@ -786,6 +877,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -823,6 +920,7 @@
         }
       },
       "required": [
+        "listingScope",
         "slug",
         "provider",
         "actionButtons",
@@ -844,6 +942,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "offer": { "type": ["string", "null"] },
         "name": { "type": ["string", "null"] },
@@ -932,6 +1036,7 @@
         }
       },
       "required": [
+        "listingScope",
         "slug",
         "offer",
         "agentId",
