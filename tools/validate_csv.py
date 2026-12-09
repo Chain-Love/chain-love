@@ -162,6 +162,24 @@ def rule_provider_link_format(path: Path, rows: List[Dict[str, str]]) -> List[st
 
     return errors
 
+
+def rule_all_networks_chain_blank(path: Path, rows: List[Dict[str, str]]) -> List[str]:
+    if path.parts[:-1] != ("listings", "all-networks"):
+        return []
+    if not rows or "chain" not in rows[0]:
+        return []
+
+    errors: List[str] = []
+    for idx, row in enumerate(rows, start=2):  # header = row 1
+        value = (row.get("chain") or "").strip()
+        if value:
+            slug = (row.get("slug") or "").strip()
+            slug_part = f" (slug '{slug}')" if slug else ""
+            errors.append(
+                f"{path}: row {idx}{slug_part}: column 'chain' must be blank in listings/all-networks templates, got '{value}'"
+            )
+    return errors
+
 def iter_csv_files(root: Path) -> Iterator[Path]:
     for dirpath, _, filenames in os.walk(root):
         for name in sorted(filenames):
@@ -176,6 +194,7 @@ def main():
     validator.add_rule(rule_slug_sorted)
     #validator.add_rule(rule_links_must_be_quoted)
     validator.add_rule(rule_provider_link_format)
+    validator.add_rule(rule_all_networks_chain_blank)
 
     all_errors: List[str] = []
 
