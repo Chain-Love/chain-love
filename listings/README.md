@@ -1,9 +1,9 @@
 # Listings
 
-This directory contains concrete listing instances (e.g. this folder answers the question "On which networks offers mentioned in `references` folder are available?")
+This directory contains listing instances in the `provider -> offer -> listing` model.
 
-- `specific-networks/`: for the offers that are available on the specific networks only.
-- `all-networks/`: for offers available on all networks. Note: all networks - means being fully chain-agnostic, and only applies for the offers that may exist virtually on any network, not only the ones that already exist in `specific-networks/`
+- `specific-networks/`: documented network/chain deployments of network-limited offers.
+- `all-networks/`: genuinely chain-agnostic offers and general Enterprise custom-service proposals shown globally under the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement).
 
 Listings are the final node in the model:
 `provider -> offer -> listing`.
