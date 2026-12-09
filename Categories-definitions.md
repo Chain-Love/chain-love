@@ -149,20 +149,20 @@ This offer likely belongs to this category if:
 ## 6) mcpservers
 
 ### Definition
-Model Context Protocol (MCP) servers exposing Web3 tools/capabilities to AI clients via MCP-compatible interfaces.
+Model Context Protocol (MCP) servers that expose Web3 tools to AI clients and web pages that register WebMCP tools for compatible browser agents.
 
 ### Good
 - MCP servers exposing wallet actions, chain reads, protocol interactions
 - AI-consumable Web3 tool servers explicitly MCP-compatible
+- Web pages with first-party documentation or source code confirming that they register Web3 tools through WebMCP
 
 ### Bad
-- Non-MCP AI APIs
-- Generic plugins without MCP protocol support
-- Agent/chat products with no MCP server implementation
+- AI APIs without an MCP or WebMCP tool interface
+- Generic plugins and agent or chat products without an MCP or WebMCP interface
 
 ### Checklist
 This offer likely belongs to this category if:
-- [ ] It is an [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) designed to be consumed by AI agents
+- [ ] It exposes tools to AI clients through [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) or registers [WebMCP](https://webmachinelearning.github.io/webmcp/) tools in a browser page
 
 ---
 

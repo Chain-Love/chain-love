@@ -1,6 +1,6 @@
 ## Purpose
 
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers that expose blockchain- or Web3-related tools to AI clients (IDEs, agents, assistants). Entries describe how each server is hosted, transported, authenticated, and what capabilities it advertises.
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers and pages that register [WebMCP](https://webmachinelearning.github.io/webmcp/) tools for compatible browser agents. Entries describe how to access and authenticate to blockchain- or Web3-related tools and what capabilities they expose.
 
 ## Storage path
 
@@ -17,6 +17,8 @@
 * The server is maintained, documented, and materially useful for Web3 developers or on-chain workflows.
 * Prefer listing a server under networks where its tools are known to apply; use `listings/all-networks/mcpservers.csv` when the same hosted or generic offer should propagate everywhere.
 
+For `webmcp`, verify from first-party documentation or source code that the page registers tools. List the browser tools separately from a provider’s remote MCP server when they offer a documented access method or capability of their own. An ordinary site or a web interface to an existing MCP server is insufficient on its own.
+
 ## Example
 
 ```csv
@@ -24,6 +26,17 @@ slug,provider,offer,actionButtons,serverType,hostingType,transportType,mcpEndpoi
 example-mcp,ExampleOrg,,"[""[Website](https://example.com)""]",apis,Self-hosted,stdio,,API Key,,npx,"[""-y"",""@example/mcp""]","[""EXAMPLE_API_KEY""]",FALSE,FALSE,"[""json-rpc-query""]","[""EVM"",""AI agents""]",Short one-sentence description.,Free,,$0,FALSE,FALSE
 ethereum-example-mcp,,!offer:example-mcp,,,,,,,,,,,,,,,,,,,,
 ```
+
+### Browser WebMCP example
+
+The [Filecoin App](https://poc.filecoin.cloud/mainnet) registers WebMCP tools on the page. A compatible browser with WebMCP enabled through the origin trial can discover them. The setup tool opens a prefilled request for the user to review and submit. [Filecoin App documentation](https://github.com/filecoin-project/agents/blob/main/apps/filecoin-app/README.md#webmcp)
+
+| Field | Filecoin App value |
+| --- | --- |
+| `hostingType` | `Browser page` |
+| `transportType` | `webmcp` |
+| `mcpEndpoint`, `selfHostedCommand`, `selfHostedArgs`, `selfHostedRequiredEnvVars` | Leave blank |
+| `actionButtons` | [Open App](https://poc.filecoin.cloud/mainnet), [Docs](https://github.com/filecoin-project/agents/blob/main/apps/filecoin-app/README.md#webmcp) |
 
 ## Columns
 
@@ -43,6 +56,8 @@ Refer to [Common Columns](Common-Columns#offer).
 
 Refer to [Common Columns](Common-Columns#actionButtons).
 
+For `webmcp`, use `Open App` or `Open Page` for the HTTPS page that registers the tools. Add a `Docs` button if the provider publishes usage instructions. Reserve `Send Requests` for direct endpoints.
+
 ### `serverType`
 
 What kind of Web3 surface the MCP server primarily exposes.
@@ -60,34 +75,35 @@ What kind of Web3 surface the MCP server primarily exposes.
 
 ### `hostingType`
 
-Whether the server runs on the user’s machine or is operated as a remote endpoint.
+Where the tools are available. Use `Self-hosted` for a process on the user’s machine, `Hosted` for a remote endpoint, and `Browser page` for tools registered by a web page.
 
 **Blank**: No
 
 **Format**: text
 
-**Examples**: `Self-hosted`, `Hosted`
+**Examples**: `Self-hosted`, `Hosted`, `Browser page`
 
 ### `transportType`
 
-How the client connects to the MCP server.
+How a client or browser agent accesses the tools.
 
 **Blank**: No
 
 **Format**: text
 
-**Examples**: `stdio` (local process), `http` (including streamable HTTP), `sse` (Server-Sent Events)
+**Examples**: `stdio` (local process), `http` (including streamable HTTP), `sse` (Server-Sent Events), `webmcp` (tools registered by a web page)
 
 **Tips**:
 
 * Use `stdio` for typical CLI / `npx` / local binary workflows.
 * Use `http` or `sse` for remote URLs in `mcpEndpoint`.
+* Use `webmcp` with `hostingType` set to `Browser page`. Put the page URL in `actionButtons` and leave `mcpEndpoint`, `selfHostedCommand`, `selfHostedArgs`, and `selfHostedRequiredEnvVars` blank.
 
 ### `mcpEndpoint`
 
 Public or documented URL for hosted `http` / `sse` servers.
 
-**Blank**: Yes (leave empty for `stdio` self-hosted servers)
+**Blank**: Yes (leave empty for `stdio` and `webmcp`)
 
 **Format**: URL
 
@@ -171,7 +187,7 @@ Refer to [Common Columns](Common-Columns#tag). Use for human-readable themes (ch
 
 ### `description`
 
-One concise sentence on what the MCP server does for users.
+Briefly describe what the tools do for users. For `webmcp`, include any documented browser requirements, feature flag or origin trial, and any sign-in or wallet requirements for using the tools.
 
 **Blank**: No
 
