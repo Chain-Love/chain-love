@@ -6,6 +6,8 @@ import unicodedata
 import warnings
 
 OFFER_REF_PREFIX = "!offer:"
+LISTING_SCOPE_FIELD = "listingScope"
+LISTING_SCOPES = ("specific-network", "all-networks")
 
 SDK_TBD_FIELDS = (
     "latestKnownVersion",
@@ -326,6 +328,16 @@ def load_categories_from_folder(folder: str) -> dict:
     return result
 
 
+def load_listings_from_folder(folder: str, scope: str) -> dict:
+    """Attach authoritative source scope without changing canonical offers or CSVs."""
+    if scope not in LISTING_SCOPES:
+        raise ValueError(f"Invalid listing scope: {scope!r}")
+    return {
+        category: [{**row, LISTING_SCOPE_FIELD: scope} for row in rows]
+        for category, rows in load_categories_from_folder(folder).items()
+    }
+
+
 def load_providers(file_path: str) -> list[dict]:
     providers = load_csv_to_dict_list(file_path)
     if providers is None:
@@ -402,7 +414,10 @@ def get_column_order(base_categories: list[Category], extra_categories: list[Cat
     
     for category in base_categories + unique_extras:
         headers = get_csv_headers(category.path)
-        category_columns[category.name] = headers
+        # Source scope is export metadata, never a contributor-editable UI column.
+        category_columns[category.name] = [
+            header for header in headers if header != LISTING_SCOPE_FIELD
+        ]
     
     # Hardcode columns order for automatically generated agents category
     category_columns["agents"] = [
@@ -701,7 +716,7 @@ def main():
     offers_by_category = load_categories_from_folder("references/offers")
 
     # Global listings (apply to every network)
-    global_listings = load_categories_from_folder(all_networks_dir)
+    global_listings = load_listings_from_folder(all_networks_dir, "all-networks")
     global_listings_categories = list_categories(folder=all_networks_dir)
 
     for network_name in os.listdir(specific_networks_dir):
@@ -710,7 +725,9 @@ def main():
             continue
 
         # 1) Start with network-specific listings
-        result: dict[str, list[dict]] = load_categories_from_folder(network_dir)
+        result: dict[str, list[dict]] = load_listings_from_folder(
+            network_dir, "specific-network"
+        )
 
         # 2) Merge/replace with all-networks listings
         chains = set()

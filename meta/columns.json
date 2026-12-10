@@ -621,9 +621,9 @@
     "icon": "lucide:Lightbulb",
     "description": "Notes.",
     "filter": null,
-    "sorting": "arrayLength",
+    "sorting": "string",
     "pinning": null,
-    "cellType": "arrayPopover",
+    "cellType": null,
     "group": "accessAndLimits"
   },
   "hasDashboard": {
@@ -894,7 +894,7 @@
     "key": "hostingType",
     "label": "Hosting Type",
     "icon": "lucide:CloudCog",
-    "description": "Where the MCP server runs (Remote, Self-hosted, or Both).",
+    "description": "Where the MCP server runs: Hosted, Self-hosted, or Browser page when the tools are registered by a page rather than by a server process.",
     "filter": "select",
     "sorting": "string",
     "pinning": null,
@@ -905,7 +905,7 @@
     "key": "transportType",
     "label": "Transport Type",
     "icon": "lucide:Network",
-    "description": "Canonical MCP transport used by the recommended launch path (http or stdio).",
+    "description": "Canonical MCP transport used by the recommended launch path: http, sse, stdio, or webmcp for tools that a page registers with a browser agent instead of exposing an endpoint.",
     "filter": "searchableMultiSelect",
     "sorting": "string",
     "pinning": null,
@@ -962,9 +962,9 @@
     "icon": "lucide:ListOrdered",
     "description": "Recommended command arguments for the canonical self-hosted launch path.",
     "filter": null,
-    "sorting": "arrayLength",
+    "sorting": "string",
     "pinning": null,
-    "cellType": "arrayPopover",
+    "cellType": null,
     "group": "technicalDetails"
   },
   "selfHostedRequiredEnvVars": {
@@ -973,9 +973,9 @@
     "icon": "lucide:ShieldCheck",
     "description": "Environment variables that must be provided when launching the self-hosted MCP locally.",
     "filter": null,
-    "sorting": "arrayLength",
+    "sorting": "string",
     "pinning": null,
-    "cellType": "arrayPopover",
+    "cellType": null,
     "group": "security"
   },
   "x402": {
@@ -1228,7 +1228,6 @@
     "filter": null,
     "sorting": "string",
     "pinning": null,
-    "cellType": null,
-    "group": "identity"
+    "cellType": null
   }
 }
