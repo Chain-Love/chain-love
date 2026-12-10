@@ -22,7 +22,7 @@ Conceptual structure used in contribution docs:
 references/
   providers/
     providers.csv    # provider identities
-    images/          # local provider logos in PNG format
+    images/          # local provider logos in jpg/png
     csv/logoPath
   offers/            # offers of the providers
 listings/
