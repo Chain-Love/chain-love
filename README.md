@@ -51,7 +51,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools -p 'test_*.py' -v
     - For each category, defines a JSON Schema object in `$defs`:
       - Example: `$defs/apis`, `$defs/wallets`, etc.
     - In each category schema, `properties` defines each column:
-      - expected data type (`string`, `boolean`, `array`, nullable unions like `["string", "null"]`), whether `null` is allowed for that column can be left empty;
+      - expected data type (`string`, `boolean`, `array`) and whether `null` is allowed, as in `["string", "null"]`;
       - optional `examples` for selected columns (for example `planType`, `historicalData`, `technology`, `apiType`). `examples` are guidance values for contributor UI: users can choose suggested values or enter their own values.
       - `required` defines which column keys must exist in every generated data table for the specific category. For contributor-editable fields, the CSV header (row 1) must include the required columns. Generated `listingScope` is supplied by the converter, not by CSV headers. Cell values can be empty/`null` if the column type in `properties` allows it.
   - Defines:
