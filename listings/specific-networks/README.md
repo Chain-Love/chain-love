@@ -2,7 +2,7 @@
 
 Each subdirectory is one blockchain network (for example `ethereum/`).
 
-Category CSV files in those folders are the entries shown for that network only.
+Category CSV files in those folders contain the entries shown for that network only.
 
 Verify network-specific applicability using the Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement), which also defines when a general Enterprise proposal belongs in `all-networks/`.
 
