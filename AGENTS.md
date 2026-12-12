@@ -26,6 +26,8 @@ Repository paths:
 - `listings/specific-networks/<network>/<chain>.png`: chain logo for that network (see below).
 - `listings/all-networks`: listing instances merged into every chain output.
 
+The Wiki [placement policy](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement) is authoritative for listing scope, evidence requirements and the general Enterprise exception.
+
 ## CSV schema expectations
 
 - Category CSVs use separate `provider` and `offer` columns.
@@ -78,7 +80,7 @@ Go through the [Before you submit](CONTRIBUTING.md#before-you-submit) checklist 
 - Each edited CSV is still A-Z sorted by `slug`, and booleans are uppercase `TRUE`/`FALSE`.
 - `actionButtons` is a valid JSON list with at most 2 Markdown links; for SDKs, at least one button leads to an official download source such as GitHub or the npm registry.
 - For a new provider, `logoPath` names a PNG file that exists in `references/providers/images/` (not SVG or another format).
-- A completely network-agnostic offer keeps its canonical row in `references/offers/` and places its listing in `listings/all-networks/`.
+- Keep canonical offers in `references/offers/`. Follow the Wiki [placement and consolidation rules](https://github.com/Chain-Love/chain-love/wiki/Style-Guide#global-and-network-specific-placement): general Enterprise proposals may be global, while network-limited non-Enterprise listings need documented network/chain pairs. Global placement does not certify network-specific capabilities.
 - For data contributions, confirm that the CSV changes affect the final hydrated output; remove redundant overrides (a listing cell equal to the canonical value it overrides changes nothing).
 - The PR title and description do not claim more than the diff does (no `Closes #N`, `Fixes #N` or `Resolves #N` for an issue the PR does not fully implement).
 
