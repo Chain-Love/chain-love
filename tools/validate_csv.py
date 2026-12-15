@@ -162,6 +162,21 @@ def rule_provider_link_format(path: Path, rows: List[Dict[str, str]]) -> List[st
 
     return errors
 
+def rule_global_listing_chain(path: Path, rows: List[Dict[str, str]]) -> List[str]:
+    if path.parts[:-1] != ("listings", "all-networks"):
+        return []
+
+    errors = []
+    for idx, row in enumerate(rows, start=2):
+        if (row.get("chain") or "").strip():
+            errors.append(
+                f"{path}: row {idx}: slug '{row.get('slug', '')}': "
+                "chain must be blank in all-networks listings. "
+                "Use a specific-network listing to restrict the chain."
+            )
+    return errors
+
+
 def iter_csv_files(root: Path) -> Iterator[Path]:
     for dirpath, _, filenames in os.walk(root):
         for name in sorted(filenames):
@@ -176,6 +191,7 @@ def main():
     validator.add_rule(rule_slug_sorted)
     #validator.add_rule(rule_links_must_be_quoted)
     validator.add_rule(rule_provider_link_format)
+    validator.add_rule(rule_global_listing_chain)
 
     all_errors: List[str] = []
 
