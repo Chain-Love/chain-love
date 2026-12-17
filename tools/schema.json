@@ -449,6 +449,12 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "listingScope": {
+          "type": "string",
+          "enum": ["specific-network", "all-networks"],
+          "readOnly": true,
+          "description": "Generated listing source scope, not an availability or verification status."
+        },
         "slug": { "type": "string" },
         "provider": { "type": "string" },
         "offer": { "type": ["string", "null"] },
@@ -483,6 +489,7 @@
         "minimumCommitment": { "type": ["string", "null"] }
       },
       "required": [
+        "listingScope",
         "slug", "provider", "offer", "actionButtons", "tag", "description", "price",
         "planType", "planName", "starred", "resourceTypes", "provisioningMode",
         "workloadTypes", "hardwareModels", "interfaces", "pricingUnit", "minimumCommitment"

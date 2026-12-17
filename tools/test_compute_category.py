@@ -46,17 +46,25 @@ def compute_row():
     }
 
 
+def compute_listing():
+    return {**compute_row(), "listingScope": "specific-network"}
+
+
+def csv_value(value):
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
+    if isinstance(value, list):
+        return json.dumps(value)
+    return "" if value is None else value
+
+
 def write_csv(path, fields, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, quoting=csv.QUOTE_ALL)
         writer.writeheader()
         for row in rows:
-            writer.writerow({
-                key: json.dumps(value) if isinstance(value, (list, bool))
-                else "" if value is None else value
-                for key, value in row.items()
-            })
+            writer.writerow({key: csv_value(value) for key, value in row.items()})
 
 
 class ComputeSchemaTests(unittest.TestCase):
@@ -75,7 +83,7 @@ class ComputeSchemaTests(unittest.TestCase):
 
     def test_compute_metadata_and_column_order(self):
         keys = list(compute_row())
-        self.assertEqual(set(keys), set(SCHEMA["$defs"]["compute"]["properties"]))
+        self.assertEqual(set(compute_listing()), set(SCHEMA["$defs"]["compute"]["properties"]))
         for key in keys:
             with self.subTest(key=key):
                 self.assertEqual(COLUMNS[key]["key"], key)
@@ -91,17 +99,26 @@ class ComputeSchemaTests(unittest.TestCase):
         self.assertEqual(validate.rule_meta_columns_consistent(data), [])
 
     def test_complete_row_and_nullable_fields(self):
-        row = compute_row()
+        row = compute_listing()
         self.validator.validate({"compute": [row]})
         for key in row:
-            if key not in {"slug", "provider", "planType", "starred"}:
+            if key not in {"slug", "provider", "planType", "starred", "listingScope"}:
                 row[key] = None
         self.validator.validate({"compute": [row]})
 
-    def test_required_headers(self):
-        for key in compute_row():
+    def test_scope_is_generated_only_for_listings(self):
+        offer = {"compute": [compute_row()]}
+        Draft202012Validator(validate.make_providers_schema(SCHEMA)).validate(offer)
+        self.assertFalse(self.validator.is_valid(offer))
+        for value in [None, "", "unknown"]:
+            with self.subTest(value=value):
+                row = {**compute_row(), "listingScope": value}
+                self.assertFalse(self.validator.is_valid({"compute": [row]}))
+
+    def test_required_listing_fields(self):
+        for key in compute_listing():
             with self.subTest(key=key):
-                row = compute_row()
+                row = compute_listing()
                 del row[key]
                 self.assertFalse(self.validator.is_valid({"compute": [row]}))
 
@@ -116,7 +133,7 @@ class ComputeSchemaTests(unittest.TestCase):
         for key, choices in values.items():
             for choice in choices:
                 with self.subTest(key=key, value=choice):
-                    row = compute_row()
+                    row = compute_listing()
                     row[key] = [choice] if isinstance(row[key], list) else choice
                     self.validator.validate({"compute": [row]})
 
@@ -127,7 +144,7 @@ class ComputeSchemaTests(unittest.TestCase):
                 bad_values.append(compute_row()[key] * 2)
             for value in bad_values:
                 with self.subTest(key=key, value=value):
-                    row = compute_row()
+                    row = compute_listing()
                     row[key] = value
                     self.assertFalse(self.validator.is_valid({"compute": [row]}))
 
@@ -136,15 +153,15 @@ class ComputeSchemaTests(unittest.TestCase):
         self.assertEqual(COLUMNS["hardware"]["description"], "Supports hardware wallets.")
         self.assertEqual(COLUMNS["hardware"]["sorting"], "boolean")
         for value in [True, "Example CPU", [True]]:
-            row = compute_row()
+            row = compute_listing()
             row["hardwareModels"] = value
             self.assertFalse(self.validator.is_valid({"compute": [row]}))
-        row = compute_row()
+        row = compute_listing()
         row["hardware"] = True
         self.assertFalse(self.validator.is_valid({"compute": [row]}))
 
     def test_unknown_fields_and_category_rejected(self):
-        row = compute_row()
+        row = compute_listing()
         row["unknown"] = "value"
         self.assertFalse(self.validator.is_valid({"compute": [row]}))
         self.assertFalse(self.validator.is_valid({"unknownCategory": []}))
@@ -183,10 +200,10 @@ class ComputeSchemaTests(unittest.TestCase):
             previous = Path.cwd()
             try:
                 os.chdir(root)
-                with contextlib.redirect_stdout(io.StringIO()):
+                with contextlib.redirect_stdout(io.StringIO()) as output:
                     with self.assertRaises(SystemExit) as result:
                         validate_csv.main()
-                    self.assertEqual(result.exception.code, 0)
+                    self.assertEqual(result.exception.code, 0, output.getvalue())
                     csv_to_json.main()
                     validate.main()
             finally:
@@ -196,6 +213,10 @@ class ComputeSchemaTests(unittest.TestCase):
             data = json.loads(generated[0].read_text(encoding="utf-8"))
             self.assertEqual(len(data["compute"]), 2)
             override, inherited = data["compute"]
+            self.assertEqual(override["listingScope"], "specific-network")
+            self.assertEqual(inherited["listingScope"], "all-networks")
+            other = json.loads(generated[1].read_text(encoding="utf-8"))
+            self.assertEqual(other["compute"], [inherited])
             self.assertEqual(override["price"], "Synthetic network override")
             self.assertEqual(override["resourceTypes"], ["gpu"])
             self.assertEqual(inherited["provisioningMode"], "bare_metal")

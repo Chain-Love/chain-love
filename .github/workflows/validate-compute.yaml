@@ -50,7 +50,7 @@ jobs:
             python:3.12-slim \
             /bin/bash -euc '
               pip install --no-index --find-links=json-tools/tools/wheels -r json-tools/tools/requirements.txt
-              python3 -m unittest discover -s json-tools/tools -p test_compute_category.py -v
+              python3 -m unittest discover -s json-tools/tools -p "test_*.py" -v
               cd data
               python3 validate_csv.py
               python3 csv_to_json.py
