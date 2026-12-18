@@ -112,6 +112,36 @@ class ArtifactTests(unittest.TestCase):
         for forbidden in ['<img', '@everyone', '[claim]', 'Reward approved', 'https://evil.org']:
             self.assertNotIn(forbidden, body)
 
+    def test_linkedin_999_stays_an_error(self):
+        for host in ('www.linkedin.com', 'linkedin.com'):
+            with self.subTest(host=host):
+                data = copy.deepcopy(FIXTURE)
+                entry = next(iter(data['error_map'].values()))[0]
+                entry['url'] = f'https://{host}/company/example'
+                entry['status'] = {'code': 999, 'text': 'Rejected status code: 999'}
+                body = self.read(data=data)['body']
+                self.assertIn('| 🚫 Errors | 1 |', body)
+                self.assertIn('Error (HTTP 999): <code>', body)
+                self.assertIn('Timeout:', body)
+                self.assertNotIn(entry['url'], body)
+                self.assertNotIn(entry['status']['text'], body)
+
+    def test_linkedin_exception_is_limited_to_integer_999_errors(self):
+        for mapping, host, code in [
+            ('error_map', 'linkedin.com.example.org', 999),
+            ('timeout_map', 'www.linkedin.com', 999),
+            ('error_map', 'www.linkedin.com', 600),
+            ('error_map', 'www.linkedin.com', '999'),
+            ('error_map', 'www.linkedin.com', 999.0),
+        ]:
+            with self.subTest(mapping=mapping, host=host, code=code):
+                data = copy.deepcopy(FIXTURE)
+                entry = next(iter(data[mapping].values()))[0]
+                entry['url'] = f'https://{host}/company/example'
+                entry['status'] = {'code': code}
+                with self.assertRaisesRegex(ValueError, 'Invalid HTTP status'):
+                    self.read(data=data)
+
     def test_bad_url_and_status(self):
         for field, value in [('url', 'javascript:alert(1)'), ('url', 'https://example.org/\nattack'),
                              ('url', 'https://'), ('status', {'code': True}), ('status', {'code': 999})]:
