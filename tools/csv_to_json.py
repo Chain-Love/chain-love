@@ -1,6 +1,7 @@
 import csv
 import json
 import os
+import re
 import string
 import unicodedata
 import warnings
@@ -613,6 +614,23 @@ def collect_used_provider_names(data_by_category: dict[str, list[dict]]) -> set[
     return names
 
 
+_DISCORD_CODE_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def derive_discord_invite_url(raw_value) -> str | None:
+    """Return a canonical Discord invite URL for bare or invite/-prefixed codes."""
+    if not isinstance(raw_value, str):
+        return None
+    val = raw_value.strip()
+    if not val:
+        return None
+    if val.startswith("invite/"):
+        val = val[len("invite/"):]
+    if not _DISCORD_CODE_RE.match(val):
+        return None
+    return f"https://discord.com/invite/{val}"
+
+
 def build_provider_meta_from_names(
     provider_by_name: dict[str, dict],
     provider_categories: dict[str, set[str]],
@@ -644,6 +662,7 @@ def build_provider_meta_from_names(
                 "x": p.get("x"),
                 "github": p.get("github"),
                 "discord": p.get("discord"),
+                "discordInviteUrl": derive_discord_invite_url(p.get("discord")),
                 "telegram": p.get("telegram"),
                 "linkedin": p.get("linkedin"),
                 "supportEmail": p.get("supportEmail"),
