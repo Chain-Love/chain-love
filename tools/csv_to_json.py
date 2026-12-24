@@ -561,6 +561,24 @@ def get_schema_version(
         return fallback
 
 
+RESERVED_MISSING_LANGUAGE_MARKERS = {"tbd", "n/a", "none", "unknown", "-"}
+
+
+def derive_programming_language_tokens(raw_value) -> list[str] | None:
+    """Split a declared programmingLanguage string into sorted unique whole tokens."""
+    if not isinstance(raw_value, str):
+        return None
+    tokens = []
+    for part in raw_value.split(","):
+        cleaned = part.strip()
+        if not cleaned or cleaned.lower() in RESERVED_MISSING_LANGUAGE_MARKERS:
+            continue
+        tokens.append(cleaned)
+    if not tokens:
+        return None
+    return sorted(set(tokens))
+
+
 def ensure_sdks_tbd_fields(result: dict):
     sdks = result.get("sdks")
     if not isinstance(sdks, list):
@@ -576,6 +594,9 @@ def ensure_sdks_tbd_fields(result: dict):
             v = item.get(k)
             if v is None or (isinstance(v, str) and v.strip() == ""):
                 item[k] = "TBD"
+        item["programmingLanguageTokens"] = derive_programming_language_tokens(
+            item.get("programmingLanguage")
+        )
 
 
 def load_json_file(path: str) -> dict:
