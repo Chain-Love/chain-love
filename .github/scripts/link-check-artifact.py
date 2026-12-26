@@ -64,8 +64,14 @@ def render(data):
                 if not isinstance(status, dict):
                     raise ValueError('Invalid status')
                 code = status.get('code')
-                if code is not None and (type(code) is not int or not 100 <= code <= 599):
-                    raise ValueError('Invalid HTTP status')
+                if code is not None:
+                    # LinkedIn can reject the checker with 999. Keep the failure visible.
+                    linkedin_rejection = (
+                        field == 'error_map' and code == 999
+                        and parsed.hostname in ('www.linkedin.com', 'linkedin.com')
+                    )
+                    if type(code) is not int or not (100 <= code <= 599 or linkedin_rejection):
+                        raise ValueError('Invalid HTTP status')
                 # Never publish status.text/details, map keys or other free text.
                 if len(failures) < 100:
                     text = url[:500] + ('…' if len(url) > 500 else '')
