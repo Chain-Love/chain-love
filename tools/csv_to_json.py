@@ -446,6 +446,7 @@ def get_column_order(base_categories: list[Category], extra_categories: list[Cat
         "registeredAt",
         "updatedAt",
         "starred",
+        "feedbacks",
     ]
 
     return category_columns
